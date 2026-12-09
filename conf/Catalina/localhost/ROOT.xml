@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<Context docBase="C:\Users\LENOVO\OneDrive\Desktop\Web\LTWeb_Buoi7\web" path="/ch12_ex1_sqlGateway">
+  <Resource auth="Container" driverClassName="org.postgresql.Driver" logAbandoned="true" maxIdle="30" name="jdbc/murach" password="MAT_KHAU_POSTGRES_CUA_BAN" removeAbandonedTimeout="60" type="javax.sql.DataSource" url="jdbc:postgresql://localhost:5432/murach" username="postgres" maxTotal="100" maxWaitMillis="10000" removeAbandonedOnBorrow="true" />
+  <Resources cacheMaxSize="10240">
+    <PreResources base="C:/Users/LENOVO/OneDrive/Desktop/Web/LTWeb_Buoi7/target/classes" className="org.apache.catalina.webresources.DirResourceSet" webAppMount="/WEB-INF/classes" />
+  </Resources>
+</Context>
