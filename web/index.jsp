@@ -15,6 +15,10 @@
 <h1>The SQL Gateway</h1>
 <p>Enter <code>SELECT * FROM users</code> and click the Execute button.</p>
 
+<form action="${pageContext.request.contextPath}/emailList" method="get">
+    <input type="submit" value="Go to Email List">
+</form>
+
 <p><b>SQL statement:</b></p>
 <form action="${pageContext.request.contextPath}/sqlGateway" method="post">
     <textarea name="sqlStatement" cols="60" rows="8"><c:out value="${sqlStatement}" /></textarea>
