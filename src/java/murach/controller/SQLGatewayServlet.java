@@ -1,13 +1,15 @@
 package murach.controller;
 
-import java.io.*;
-import jakarta.servlet.*;
-import jakarta.servlet.http.*;
-import java.sql.*;
-import murach.data.ConnectionPool;
-import murach.data.DBUtil;
-import murach.util.SQLUtil;
+import java.io.IOException;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import murach.data.SQLGatewayDAO;
 
+@WebServlet("/sqlGateway")
 public class SQLGatewayServlet extends HttpServlet {
 
     @Override
@@ -16,44 +18,15 @@ public class SQLGatewayServlet extends HttpServlet {
             throws ServletException, IOException {
 
         String sqlStatement = request.getParameter("sqlStatement");
-        String sqlResult = "";
-
-        ConnectionPool pool = ConnectionPool.getInstance();
-        Connection connection = pool.getConnection();
-        Statement statement = null;
-        ResultSet resultSet = null;
-
-        try {
-            statement = connection.createStatement();
-
-            sqlStatement = sqlStatement.trim();
-            if (sqlStatement.length() >= 6) {
-                String sqlType = sqlStatement.substring(0, 6);
-                if (sqlType.equalsIgnoreCase("select")) {
-                    resultSet = statement.executeQuery(sqlStatement);
-                    sqlResult = SQLUtil.getHtmlTable(resultSet);
-                } else {
-                    int i = statement.executeUpdate(sqlStatement);
-                    if (i == 0) {
-                        sqlResult = "<p>The statement executed successfully.</p>";
-                    } else {
-                        sqlResult = "<p>The statement executed successfully.<br>"
-                                + i + " row(s) affected.</p>";
-                    }
-                }
-            }
-        } catch (SQLException e) {
-            sqlResult = "<p>Error executing the SQL statement: <br>"
-                    + e.getMessage() + "</p>";
-        } finally {
-            DBUtil.closeResultSet(resultSet);
-            DBUtil.closeStatement(statement);
-            pool.freeConnection(connection);
+        if (sqlStatement == null) {
+            sqlStatement = "";
         }
+
+        String sqlResult = SQLGatewayDAO.executeSql(sqlStatement);
 
         HttpSession session = request.getSession();
         session.setAttribute("sqlResult", sqlResult);
-        session.setAttribute("sqlStatement", sqlStatement);
+        session.setAttribute("sqlStatement", sqlStatement.trim());
 
         String url = "/index.jsp";
         getServletContext()
