@@ -19,6 +19,7 @@ input[type="text"], input[type="email"] {
     width: 15em;
     margin-left: 0.5em;
     margin-bottom: 0.5em;
+    box-sizing: border-box;
 }
 br {
     clear: both;
